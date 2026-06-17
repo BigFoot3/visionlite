@@ -1,6 +1,6 @@
-"""CLI visionlite — optimise une image avant envoi à une API vision.
+"""CLI imgslim — optimise une image avant envoi à une API vision.
 
-Usage : visionlite image.jpg --model claude [--dry-run] [--quiet]
+Usage : imgslim image.jpg --model claude [--dry-run] [--quiet]
 """
 
 import argparse
@@ -43,7 +43,7 @@ def _render_report(model, input_path, output_path, savings_pct, strategies):
     for cont in strat_lines[1:]:
         body.append(f"{'':<{_LABEL_W}}  {cont}")
 
-    title = "visionlite report"
+    title = "imgslim report"
     width = max(len(title), max(len(line) for line in body))
 
     out = []
@@ -58,7 +58,7 @@ def _render_report(model, input_path, output_path, savings_pct, strategies):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        prog="visionlite",
+        prog="imgslim",
         description="Réduit le coût des API vision en optimisant l'image avant envoi.",
     )
     parser.add_argument("image", help="chemin vers l'image à optimiser")
@@ -69,7 +69,7 @@ def main(argv=None):
     )
     parser.add_argument(
         "--output-dir", default=None,
-        help="répertoire de sortie (défaut: /tmp/visionlite_output/)",
+        help="répertoire de sortie (défaut: /tmp/imgslim_output/)",
     )
     parser.add_argument(
         "--dry-run", action="store_true",

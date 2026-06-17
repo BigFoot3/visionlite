@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from tabulate import tabulate  # noqa: E402
 
 import generate_samples  # noqa: E402
-from visionlite import VisionLite  # noqa: E402
+from imgslim import VisionLite  # noqa: E402
 
 MODELS = ["claude", "gpt-4o", "gemini"]
 SAMPLES = ["photo", "text_doc", "diagram", "screenshot", "mixed"]

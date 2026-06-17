@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 VISIONLITE = os.path.join(
-    os.path.dirname(__file__), "..", "venv", "bin", "visionlite"
+    os.path.dirname(__file__), "..", "venv", "bin", "imgslim"
 )
 VISIONLITE = os.path.abspath(VISIONLITE)
 

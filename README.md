@@ -1,18 +1,18 @@
-# visionlite
+# imgslim
 
 Reduce your vision API costs by 60–80% before the image ever leaves your machine.
 
 No AI. No external calls. Pure algorithmic compression tuned for how LLMs actually tokenize images.
 
 ```bash
-pip install visionlite
+pip install imgslim
 ```
 
 ```python
-from visionlite import VisionLite
+from imgslim import VisionLite
 
 result = VisionLite(model="claude").optimize("screenshot.png")
-# {'output_path': '/tmp/visionlite_output/screenshot_optimized.png',
+# {'output_path': '/tmp/imgslim_output/screenshot_optimized.png',
 #  'savings_pct': 74.3,
 #  'strategy_used': ['strip_exif', 'resize', 'grayscale']}
 ```
@@ -28,7 +28,7 @@ Most images sent to LLMs are **massively over-sized** for what the model actuall
 understand them. A 3000×2000 photo contains the same semantic information as a 1092×728 one,
 from the model's perspective.
 
-visionlite exploits the exact tile thresholds of each model to resize images to the optimal
+imgslim exploits the exact tile thresholds of each model to resize images to the optimal
 resolution — plus strips EXIF metadata, removes whitespace margins, and converts to grayscale
 when color adds nothing.
 
@@ -76,7 +76,7 @@ text         → + crop_whitespace
 ```
 
 ### 3. Model-aware resize
-Each model has documented tile thresholds. visionlite resizes to just below the
+Each model has documented tile thresholds. imgslim resizes to just below the
 optimal boundary — never upscales, always preserves aspect ratio.
 
 ```python
@@ -92,7 +92,7 @@ MODEL_TILE_LIMITS = {
 ## Usage
 
 ```python
-from visionlite import VisionLite
+from imgslim import VisionLite
 
 # Default: optimized for Claude
 v = VisionLite(model="claude")
@@ -100,7 +100,7 @@ result = v.optimize("invoice.jpg")
 
 print(result["savings_pct"])      # 81.2
 print(result["strategy_used"])    # ['strip_exif', 'resize', 'grayscale', 'crop']
-print(result["output_path"])      # /tmp/visionlite_output/invoice_optimized.jpg
+print(result["output_path"])      # /tmp/imgslim_output/invoice_optimized.jpg
 
 # Then pass output_path to your API call as usual
 ```
@@ -112,7 +112,7 @@ print(result["output_path"])      # /tmp/visionlite_output/invoice_optimized.jpg
 ## Install
 
 ```bash
-pip install visionlite
+pip install imgslim
 ```
 
 **Dependencies:** Pillow, opencv-python-headless, piexif
@@ -121,7 +121,7 @@ Python 3.10+
 
 ---
 
-## What visionlite does NOT do
+## What imgslim does NOT do
 
 - No quality assessment (does not verify the model still "understands" the image)
 - No batch processing yet

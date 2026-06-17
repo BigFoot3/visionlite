@@ -14,7 +14,7 @@ from .strategies import (
     strip_exif,
 )
 
-OUTPUT_DIR = "/tmp/visionlite_output"
+OUTPUT_DIR = "/tmp/imgslim_output"
 
 
 class VisionLite:

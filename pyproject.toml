@@ -3,9 +3,18 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "visionlite"
+name = "imgslim"
 version = "0.1.0"
-description = "Réduit le coût des API vision en optimisant les images avant envoi (transformations algorithmiques pures)."
+description = "Reduce vision API costs by 60-80% with algorithmic image optimization"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "BigFoot3"}]
+keywords = ["llm", "vision", "image", "compression", "api", "cost"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 requires-python = ">=3.10"
 dependencies = [
     "Pillow",
@@ -13,14 +22,17 @@ dependencies = [
     "piexif",
 ]
 
+[project.urls]
+Homepage = "https://github.com/BigFoot3/visionlite"
+
 [project.scripts]
-visionlite = "visionlite.cli:main"
+imgslim = "imgslim.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest", "tabulate"]
 
 [tool.setuptools.packages.find]
-include = ["visionlite*"]
+include = ["imgslim*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

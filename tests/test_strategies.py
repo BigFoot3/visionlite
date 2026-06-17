@@ -6,9 +6,9 @@ import numpy as np
 import piexif
 from PIL import Image
 
-from visionlite.models import MODEL_TILE_LIMITS
-from visionlite.detector import detect_content_type
-from visionlite.strategies import (
+from imgslim.models import MODEL_TILE_LIMITS
+from imgslim.detector import detect_content_type
+from imgslim.strategies import (
     convert_to_grayscale,
     crop_whitespace,
     resize_to_tile_limit,

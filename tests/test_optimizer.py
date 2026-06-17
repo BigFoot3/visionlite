@@ -3,8 +3,8 @@
 import numpy as np
 from PIL import Image
 
-from visionlite import VisionLite
-from visionlite.models import MODEL_TILE_LIMITS
+from imgslim import VisionLite
+from imgslim.models import MODEL_TILE_LIMITS
 
 
 def test_init_default_model():
