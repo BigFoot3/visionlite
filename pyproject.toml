@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visionlite"
+version = "0.1.0"
+description = "Réduit le coût des API vision en optimisant les images avant envoi (transformations algorithmiques pures)."
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow",
+    "opencv-python-headless",
+    "piexif",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "tabulate"]
+
+[tool.setuptools.packages.find]
+include = ["visionlite*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
