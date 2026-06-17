@@ -13,6 +13,9 @@ dependencies = [
     "piexif",
 ]
 
+[project.scripts]
+visionlite = "visionlite.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest", "tabulate"]
 

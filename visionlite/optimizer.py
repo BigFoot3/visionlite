@@ -1,5 +1,6 @@
 """Classe principale VisionLite."""
 
+import io
 import os
 
 from PIL import Image
@@ -21,7 +22,12 @@ class VisionLite:
         self.model = model
         self.model_config = MODEL_TILE_LIMITS[model]
 
-    def optimize(self, image_path: str) -> dict:
+    def optimize(
+        self,
+        image_path: str,
+        output_dir: str = None,
+        dry_run: bool = False,
+    ) -> dict:
         content_type = detect_content_type(image_path)
         img = Image.open(image_path)
         fmt = img.format
@@ -39,13 +45,22 @@ class VisionLite:
             img = crop_whitespace(img)
             strategy_used.append("crop_whitespace")
 
-        os.makedirs(OUTPUT_DIR, exist_ok=True)
+        out_dir = output_dir or OUTPUT_DIR
         base, ext = os.path.splitext(os.path.basename(image_path))
-        output_path = os.path.join(OUTPUT_DIR, f"{base}_optimized{ext}")
-        img.save(output_path, format=fmt)
-
+        output_path = os.path.join(out_dir, f"{base}_optimized{ext}")
         input_size = os.path.getsize(image_path)
-        output_size = os.path.getsize(output_path)
+
+        if dry_run:
+            # Mesure en mémoire — aucun fichier écrit sur disque.
+            buf = io.BytesIO()
+            img.save(buf, format=fmt)
+            output_size = buf.tell()
+            output_path = None
+        else:
+            os.makedirs(out_dir, exist_ok=True)
+            img.save(output_path, format=fmt)
+            output_size = os.path.getsize(output_path)
+
         savings_pct = (1 - output_size / input_size) * 100
 
         return {
